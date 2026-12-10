@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yatra-booking",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Daily at 09:00 IST (03:30 UTC): reminders, waitlist, hold cleanup.
+  "triggers": { "crons": ["30 3 * * *"] },
+  // Plain settings. Secrets (DATABASE_URL, SESSION_SECRET, RAZORPAY_*, RESEND_API_KEY, MSG91_*, CRON_SECRET, ADMIN_*)
+  // go in the Cloudflare dashboard under Settings > Variables and Secrets, never in this file.
+  "vars": {
+    "SITE_URL": "https://www.yourdomain.in",
+    "EMAIL_FROM": "Yatra Tours <bookings@yourdomain.in>",
+    "NEXT_PUBLIC_WHATSAPP": "919999999999"
+  }
+  // Recommended once live: Hyperdrive keeps database connections pooled close to Neon.
+  // 1) npx wrangler hyperdrive create yatra-db --connection-string="<your Neon URL>"
+  // 2) uncomment and paste the id it prints:
+  // ,"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "PASTE_ID_HERE", "localConnectionString": "postgres://postgres:postgres@localhost:5432/yatra" }]
+}

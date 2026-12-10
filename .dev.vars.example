@@ -1,0 +1,5 @@
+# Used by `npm run preview` (local Cloudflare runtime). Copy to .dev.vars.
+DATABASE_URL=postgres://postgres:postgres@localhost:5432/yatra
+SESSION_SECRET=change-me-to-a-long-random-string
+CRON_SECRET=change-me
+NEXTJS_ENV=development
